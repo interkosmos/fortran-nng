@@ -275,6 +275,7 @@ module nng
     public :: nng_aio_defer
     public :: nng_aio_finish
     public :: nng_aio_free
+    public :: nng_aio_free_
     public :: nng_aio_get_input
     public :: nng_aio_get_msg
     public :: nng_aio_get_output
@@ -316,6 +317,7 @@ module nng
     public :: nng_ctx_set_uint64
     public :: nng_cv_alloc
     public :: nng_cv_free
+    public :: nng_cv_free_
     public :: nng_cv_until
     public :: nng_cv_wait
     public :: nng_cv_wake
@@ -348,6 +350,7 @@ module nng
     public :: nng_dialer_start
     public :: nng_fini
     public :: nng_free
+    public :: nng_free_
     public :: nng_init_set_parameter
     public :: nng_listen
     public :: nng_listener_close
@@ -397,6 +400,7 @@ module nng
     public :: nng_msg_clear
     public :: nng_msg_dup
     public :: nng_msg_free
+    public :: nng_msg_free_
     public :: nng_msg_get_pipe
     public :: nng_msg_header
     public :: nng_msg_header_append
@@ -432,6 +436,7 @@ module nng
     public :: nng_msleep
     public :: nng_mtx_alloc
     public :: nng_mtx_free
+    public :: nng_mtx_free_
     public :: nng_mtx_lock
     public :: nng_mtx_unlock
     public :: nng_null_logger
@@ -505,6 +510,7 @@ module nng
     public :: nng_stat_value
     public :: nng_stats_dump
     public :: nng_stats_free
+    public :: nng_stats_free_
     public :: nng_stats_get
     public :: nng_stderr_logger
     public :: nng_str_sockaddr
@@ -515,6 +521,7 @@ module nng
     public :: nng_stream_dialer_close
     public :: nng_stream_dialer_dial
     public :: nng_stream_dialer_free
+    public :: nng_stream_dialer_free_
     public :: nng_stream_dialer_get
     public :: nng_stream_dialer_get_addr
     public :: nng_stream_dialer_get_bool
@@ -534,6 +541,7 @@ module nng
     public :: nng_stream_dialer_set_string
     public :: nng_stream_dialer_set_uint64
     public :: nng_stream_free
+    public :: nng_stream_free_
     public :: nng_stream_get
     public :: nng_stream_get_addr
     public :: nng_stream_get_bool
@@ -548,6 +556,7 @@ module nng
     public :: nng_stream_listener_alloc_url
     public :: nng_stream_listener_close
     public :: nng_stream_listener_free
+    public :: nng_stream_listener_free_
     public :: nng_stream_listener_get
     public :: nng_stream_listener_get_addr
     public :: nng_stream_listener_get_bool
@@ -580,6 +589,7 @@ module nng
     public :: nng_strerror
     public :: nng_strerror_
     public :: nng_strfree
+    public :: nng_strfree_
     public :: nng_system_logger
     public :: nng_thread_create
     public :: nng_thread_destroy
@@ -592,6 +602,7 @@ module nng
     public :: nng_udp_sockname
     public :: nng_url_clone
     public :: nng_url_free
+    public :: nng_url_free_
     public :: nng_url_parse
     public :: nng_version
     public :: nng_version_
@@ -656,11 +667,11 @@ module nng
         end subroutine nng_aio_finish
 
         ! void nng_aio_free(nng_aio *aio)
-        subroutine nng_aio_free(aio) bind(c, name='nng_aio_free')
+        subroutine nng_aio_free_(aio) bind(c, name='nng_aio_free')
             import :: c_ptr
             implicit none
             type(c_ptr), intent(in), value :: aio
-        end subroutine nng_aio_free
+        end subroutine nng_aio_free_
 
         ! void *nng_aio_get_input(nng_aio *aio, unsigned index)
         function nng_aio_get_input(aio, index) bind(c, name='nng_aio_get_input')
@@ -1027,11 +1038,11 @@ module nng
         end function nng_cv_alloc
 
         ! void nng_cv_free(nng_cv *cv)
-        subroutine nng_cv_free(cv) bind(c, name='nng_cv_free')
+        subroutine nng_cv_free_(cv) bind(c, name='nng_cv_free')
             import :: c_ptr
             implicit none
             type(c_ptr), intent(in), value :: cv
-        end subroutine nng_cv_free
+        end subroutine nng_cv_free_
 
         ! int nng_cv_until(nng_cv *cv, nng_time when)
         function nng_cv_until(cv, when) bind(c, name='nng_cv_until')
@@ -1323,12 +1334,12 @@ module nng
         end subroutine nng_fini
 
         ! void nng_free(void *ptr, size_t size)
-        subroutine nng_free(ptr, size) bind(c, name='nng_free')
+        subroutine nng_free_(ptr, size) bind(c, name='nng_free')
             import :: c_ptr, c_size_t
             implicit none
             type(c_ptr),       intent(in), value :: ptr
             integer(c_size_t), intent(in), value :: size
-        end subroutine nng_free
+        end subroutine nng_free_
 
         ! void nng_init_set_parameter(nng_init_parameter p, uint64_t u64)
         subroutine nng_init_set_parameter(p, u64) bind(c, name='nng_init_set_parameter')
@@ -1767,11 +1778,11 @@ module nng
         end function nng_msg_dup
 
         ! void nng_msg_free(nng_msg *msg)
-        subroutine nng_msg_free(msg) bind(c, name='nng_msg_free')
+        subroutine nng_msg_free_(msg) bind(c, name='nng_msg_free')
             import :: c_ptr
             implicit none
             type(c_ptr), intent(in), value :: msg
-        end subroutine nng_msg_free
+        end subroutine nng_msg_free_
 
         ! nng_pipe nng_msg_get_pipe(const nng_msg *msg)
         function nng_msg_get_pipe(msg) bind(c, name='nng_msg_get_pipe')
@@ -2073,11 +2084,11 @@ module nng
         end function nng_mtx_alloc
 
         ! void nng_mtx_free(nng_mtx *mtx)
-        subroutine nng_mtx_free(mtx) bind(c, name='nng_mtx_free')
+        subroutine nng_mtx_free_(mtx) bind(c, name='nng_mtx_free')
             import :: c_ptr
             implicit none
             type(c_ptr), intent(in), value :: mtx
-        end subroutine nng_mtx_free
+        end subroutine nng_mtx_free_
 
         ! void nng_mtx_lock(nng_mtx *mtx)
         subroutine nng_mtx_lock(mtx) bind(c, name='nng_mtx_lock')
@@ -2709,11 +2720,11 @@ module nng
         end subroutine nng_stats_dump
 
         ! void nng_stats_free(nng_stat *stat)
-        subroutine nng_stats_free(stat) bind(c, name='nng_stats_free')
+        subroutine nng_stats_free_(stat) bind(c, name='nng_stats_free')
             import :: c_ptr
             implicit none
             type(c_ptr), intent(in), value :: stat
-        end subroutine nng_stats_free
+        end subroutine nng_stats_free_
 
         ! int nng_stats_get(nng_stat **statsp)
         function nng_stats_get(statsp) bind(c, name='nng_stats_get')
@@ -2784,11 +2795,11 @@ module nng
         end subroutine nng_stream_dialer_dial
 
         ! void nng_stream_dialer_free(nng_stream_dialer *d)
-        subroutine nng_stream_dialer_free(d) bind(c, name='nng_stream_dialer_free')
+        subroutine nng_stream_dialer_free_(d) bind(c, name='nng_stream_dialer_free')
             import :: c_ptr
             implicit none
             type(c_ptr), intent(in), value :: d
-        end subroutine nng_stream_dialer_free
+        end subroutine nng_stream_dialer_free_
 
         ! int nng_stream_dialer_get(nng_stream_dialer *d, const char *opt, void *val, size_t *valszp)
         function nng_stream_dialer_get(d, opt, val, valszp) bind(c, name='nng_stream_dialer_get')
@@ -2973,11 +2984,11 @@ module nng
         end function nng_stream_dialer_set_uint64
 
         ! void nng_stream_free(nng_stream *stream)
-        subroutine nng_stream_free(stream) bind(c, name='nng_stream_free')
+        subroutine nng_stream_free_(stream) bind(c, name='nng_stream_free')
             import :: c_ptr
             implicit none
             type(c_ptr), intent(in), value :: stream
-        end subroutine nng_stream_free
+        end subroutine nng_stream_free_
 
         ! int nng_stream_get(nng_stream *stream, const char *opt, void *val, size_t *valszp)
         function nng_stream_get(stream, opt, val, valszp) bind(c, name='nng_stream_get')
@@ -3104,11 +3115,11 @@ module nng
         end subroutine nng_stream_listener_close
 
         ! void nng_stream_listener_free(nng_stream_listener *l)
-        subroutine nng_stream_listener_free(l) bind(c, name='nng_stream_listener_free')
+        subroutine nng_stream_listener_free_(l) bind(c, name='nng_stream_listener_free')
             import :: c_ptr
             implicit none
             type(c_ptr), intent(in), value :: l
-        end subroutine nng_stream_listener_free
+        end subroutine nng_stream_listener_free_
 
         ! int nng_stream_listener_get(nng_stream_listener *l, const char *opt, void *val, size_t *valszp)
         function nng_stream_listener_get(l, opt, val, valszp) bind(c, name='nng_stream_listener_get')
@@ -3406,11 +3417,11 @@ module nng
         end function nng_strerror_
 
         ! void nng_strfree(char *str)
-        subroutine nng_strfree(str) bind(c, name='nng_strfree')
-            import :: c_char
+        subroutine nng_strfree_(str) bind(c, name='nng_strfree')
+            import :: c_ptr
             implicit none
-            character(c_char), intent(in) :: str
-        end subroutine nng_strfree
+            type(c_ptr), intent(in), value :: str
+        end subroutine nng_strfree_
 
         ! void nng_system_logger(nng_log_level level, nng_log_facility facility, const char *msgid, const char *msg)
         subroutine nng_system_logger(level, facility, msgid, msg) bind(c, name='nng_system_logger')
@@ -3508,11 +3519,11 @@ module nng
         end function nng_url_clone
 
         ! void nng_url_free(nng_url *url)
-        subroutine nng_url_free(url) bind(c, name='nng_url_free')
+        subroutine nng_url_free_(url) bind(c, name='nng_url_free')
             import :: c_ptr
             implicit none
             type(c_ptr), intent(in), value :: url
-        end subroutine nng_url_free
+        end subroutine nng_url_free_
 
         ! int nng_url_parse(nng_url **urlp, const char *str)
         function nng_url_parse(urlp, str) bind(c, name='nng_url_parse')
@@ -3531,6 +3542,47 @@ module nng
         end function nng_version_
     end interface
 contains
+    ! void nng_aio_free(nng_aio *aio)
+    subroutine nng_aio_free(aio)
+        type(c_ptr), intent(inout) :: aio
+
+        call nng_aio_free_(aio)
+        aio = c_null_ptr
+    end subroutine nng_aio_free
+
+    ! void nng_cv_free(nng_cv *cv)
+    subroutine nng_cv_free(cv)
+        type(c_ptr), intent(inout) :: cv
+
+        call nng_cv_free_(cv)
+        cv = c_null_ptr
+    end subroutine nng_cv_free
+
+    ! void nng_free(void *ptr, size_t size)
+    subroutine nng_free(ptr, size)
+        type(c_ptr),       intent(inout) :: ptr
+        integer(c_size_t), intent(in)    :: size
+
+        call nng_free_(ptr, size)
+        ptr = c_null_ptr
+    end subroutine nng_free
+
+    ! void nng_msg_free(nng_msg *msg)
+    subroutine nng_msg_free(msg)
+        type(c_ptr), intent(inout) :: msg
+
+        call nng_msg_free_(msg)
+        msg = c_null_ptr
+    end subroutine nng_msg_free
+
+    ! void nng_mtx_free(nng_mtx *mtx)
+    subroutine nng_mtx_free(mtx)
+        type(c_ptr), intent(inout) :: mtx
+
+        call nng_mtx_free_(mtx)
+        mtx = c_null_ptr
+    end subroutine nng_mtx_free
+
     ! const char *nng_stat_desc(nng_stat *stat)
     function nng_stat_desc(stat) result(str)
         type(c_ptr), intent(in)   :: stat
@@ -3564,6 +3616,14 @@ contains
         call c_f_str_ptr(ptr, str)
     end function nng_stat_string
 
+    ! void nng_stats_free(nng_stat *stat)
+    subroutine nng_stats_free(stat)
+        type(c_ptr), intent(inout) :: stat
+
+        call nng_stats_free_(stat)
+        stat = c_null_ptr
+    end subroutine nng_stats_free
+
     ! const char *nng_str_sockaddr(const nng_sockaddr *sa, char *buf, size_t bufsz)
     function nng_str_sockaddr(sa) result(str)
         type(c_ptr), intent(in)   :: sa
@@ -3576,6 +3636,30 @@ contains
         call c_f_str_ptr(ptr, str)
     end function nng_str_sockaddr
 
+    ! void nng_stream_dialer_free(nng_stream_dialer *d)
+    subroutine nng_stream_dialer_free(d)
+        type(c_ptr), intent(inout) :: d
+
+        call nng_stream_dialer_free_(d)
+        d = c_null_ptr
+    end subroutine nng_stream_dialer_free
+
+    ! void nng_stream_free(nng_stream *stream)
+    subroutine nng_stream_free(stream)
+        type(c_ptr), intent(inout) :: stream
+
+        call nng_stream_free_(stream)
+        stream = c_null_ptr
+    end subroutine nng_stream_free
+
+    ! void nng_stream_listener_free(nng_stream_listener *l)
+    subroutine nng_stream_listener_free(l)
+        type(c_ptr), intent(inout) :: l
+
+        call nng_stream_listener_free_(l)
+        l = c_null_ptr
+    end subroutine nng_stream_listener_free
+
     ! const char *nng_strerror(int err)
     function nng_strerror(err) result(str)
         integer, intent(in)       :: err
@@ -3586,6 +3670,22 @@ contains
         ptr = nng_strerror_(err)
         call c_f_str_ptr(ptr, str)
     end function nng_strerror
+
+    ! void nng_strfree(char *str)
+    subroutine nng_strfree(str)
+        type(c_ptr), intent(inout) :: str
+
+        call nng_strfree_(str)
+        str = c_null_ptr
+    end subroutine nng_strfree
+
+    ! void nng_url_free(nng_url *url)
+    subroutine nng_url_free(url)
+        type(c_ptr), intent(inout) :: url
+
+        call nng_url_free_(url)
+        url = c_null_ptr
+    end subroutine nng_url_free
 
     ! const char *nng_version(void)
     function nng_version() result(str)
