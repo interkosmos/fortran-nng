@@ -19,7 +19,6 @@ program main
     !! kill $server $client0 $client1 $client2
     !! ```
     use :: nng
-    use :: nng_pubsub0
     use :: nng_util, only: f_c_str
     implicit none (type, external)
 
@@ -65,13 +64,16 @@ contains
         type(nng_dialer)      :: dialer
         type(nng_socket)      :: socket
 
+        rc = nng_init()
+        if (rc /= 0) call fatal(rc, 'nng_init')
+
         rc = nng_sub0_open(socket)
         if (rc /= 0) call fatal(rc, 'nng_sub0_open')
 
         ! Subscribe to everything (empty means all topics). Do not set the topic
         ! with nng_socket_set_string(), instead we just set the value to an
         ! arbitrary string with target attribute and pass size 0.
-        rc = nng_socket_set(socket, NNG_OPT_SUB_SUBSCRIBE, c_loc(buffer), 0_c_size_t)
+        rc = nng_sub0_socket_subscribe(socket, c_loc(buffer), 0_c_size_t)
         if (rc /= 0) call fatal(rc, 'nng_socket_set')
 
         print '("[CLIENT ", a, "] CONNECTING TO ", a)', trim(name), trim(url)
@@ -96,6 +98,8 @@ contains
 
         rc = nng_socket_close(socket)
         if (rc /= 0) call fatal(rc, 'nng_socket_close')
+
+        call nng_fini()
     end subroutine client
 
     subroutine server(url)
@@ -105,6 +109,9 @@ contains
         integer               :: rc
         type(nng_listener)    :: listener
         type(nng_socket)      :: socket
+
+        rc = nng_init()
+        if (rc /= 0) call fatal(rc, 'nng_init')
 
         rc = nng_pub0_open(socket)
         if (rc /= 0) call fatal(rc, 'nng_pub0_open')
@@ -124,5 +131,7 @@ contains
 
         rc = nng_socket_close(socket)
         if (rc /= 0) call fatal(rc, 'nng_socket_close')
+
+        call nng_fini()
     end subroutine server
 end program main

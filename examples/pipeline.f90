@@ -17,7 +17,6 @@ program main
     !! kill $node0
     !! ```
     use :: nng
-    use :: nng_pipeline0
     use :: nng_util
     implicit none (type, external)
 
@@ -50,6 +49,9 @@ contains
         type(nng_listener)     :: listener
         type(nng_socket)       :: socket
 
+        rc = nng_init()
+        if (rc /= 0) call fatal(rc, 'nng_init')
+
         rc = nng_pull0_open(socket)
         if (rc /= 0) call fatal(rc, 'nng_pull0_open')
 
@@ -67,6 +69,8 @@ contains
 
         rc = nng_socket_close(socket)
         if (rc /= 0) call fatal(rc, 'nng_socket_close')
+
+        call nng_fini()
     end subroutine node0
 
     subroutine node1(url, message)
@@ -76,6 +80,9 @@ contains
         integer          :: rc
         type(nng_dialer) :: dialer
         type(nng_socket) :: socket
+
+        rc = nng_init()
+        if (rc /= 0) call fatal(rc, 'nng_init')
 
         rc = nng_push0_open(socket)
         if (rc /= 0) call fatal(rc, 'nng_push0_open')
@@ -91,5 +98,7 @@ contains
         call nng_msleep(1000)
         rc = nng_socket_close(socket)
         if (rc /= 0) call fatal(rc, 'nng_socket_close')
+
+        call nng_fini()
     end subroutine node1
 end program main

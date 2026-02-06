@@ -30,7 +30,6 @@ program main
     !! done
     !! ```
     use :: nng
-    use :: nng_pubsub0
     use :: nng_util, only: f_c_str
     implicit none (type, external)
 
@@ -40,6 +39,9 @@ program main
     integer            :: rc
     type(nng_socket)   :: sock_back, sock_front
     type(nng_listener) :: ls_back, ls_front
+
+    rc = nng_init()
+    if (rc /= 0) call error(rc, 'Failed to initialize NNG')
 
     print '("nng version: ", a)', nng_version()
 

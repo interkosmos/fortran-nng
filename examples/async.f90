@@ -24,7 +24,6 @@ program main
     !! ./async client tcp://127.0.0.1:5555 323
     !! ```
     use :: nng
-    use :: nng_reqrep0
     use :: nng_util, only: f_c_str
     implicit none (type, external)
 
@@ -84,6 +83,9 @@ contains
         type(nng_dialer)  :: dialer
         type(nng_socket)  :: socket
 
+        rc = nng_init()
+        if (rc /= 0) call fatal(rc, 'nng_init')
+
         rc = nng_req0_open(socket)
         if (rc /= 0) call fatal(rc, 'nng_req0_open')
 
@@ -110,7 +112,8 @@ contains
         rc = nng_socket_close(socket)
         if (rc /= 0) call fatal(rc, 'nng_socket_close')
 
-        print '("Request took ", i0, " msecs.")', t2 - t1
+        call nng_fini()
+        print '("Request took ", i0, " msec.")', t2 - t1
     end subroutine client
 
     subroutine init_work(work, socket)
@@ -133,6 +136,9 @@ contains
         type(nng_listener)      :: listener
         type(nng_socket)        :: socket
         type(work_type), target :: works(MAX_PARALLEL)
+
+        rc = nng_init()
+        if (rc /= 0) call fatal(rc, 'nng_init')
 
         rc = nng_rep0_open(socket)
         if (rc /= 0) call fatal(rc, 'nng_rep0_open')
@@ -157,6 +163,8 @@ contains
 
         rc = nng_socket_close(socket)
         if (rc /= 0) call fatal(rc, 'nng_socket_close')
+
+        call nng_fini()
     end subroutine server
 
     subroutine server_callback(client_data) bind(c)

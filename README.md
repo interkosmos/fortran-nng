@@ -2,10 +2,9 @@
 
 ![Language](https://img.shields.io/badge/-Fortran-734f96?logo=fortran&logoColor=white)
 ![License](https://img.shields.io/github/license/interkosmos/fortran-nng?color=blue)
-![Build](https://github.com/interkosmos/fortran-nng/actions/workflows/build.yml/badge.svg)
 
 A collection of Fortran 2018 ISO C binding interfaces to the lightweight
-messaging library [NNG](https://nng.nanomsg.org/) **v1.11.0**:
+messaging library [NNG](https://nng.nanomsg.org/) **v2.0.0**:
 
 > NNG, like its predecessors [nanomsg](https://github.com/nanomsg/nanomsg) (and
 > to some extent [ZeroMQ](https://zeromq.org/)), is a lightweight, broker-less
@@ -15,9 +14,9 @@ messaging library [NNG](https://nng.nanomsg.org/) **v1.11.0**:
 > management, retries, and other common considerations, so that they can focus
 > on the application instead of the plumbing.
 
-The bindings cover the API of NNG v1 (stable) and are not compatible to NNG v2
-(yet). Link your Fortran programs with `libfortran-nng.a` and `libnng.so`. If
-_fortran-nng_ is installed to `/opt`, run:
+The bindings cover the API of NNG v2 and are not compatible to NNG v1. Link your
+Fortran programs with `libfortran-nng.a` and `libnng.so`. If _fortran-nng_ is
+installed to `/opt`, run:
 
 ```
 $ gfortran -I/opt/include/libfortran-nng -o example example.f90 /opt/lib/libfortran-nng.a -lnng
@@ -28,24 +27,15 @@ For Fortran bindings to nanomsg, see
 
 ## Dependencies
 
-On Linux, install NNG with development headers first:
+Build the current development release of NNG v2.0.0 from source and install it
+to `/opt`:
 
 ```
-$ sudo apt-get install libnng1 libnng-dev nng-utils
-```
-
-On FreeBSD:
-
-```
-$ doas pkg install net/nng
-```
-
-Alternatively, build NNG simply from source and install it to `/opt`:
-
-```
-$ git clone --depth 1 --branch v1.11 https://github.com/nanomsg/nng.git
-$ mkdir -p nng/build && cd nng/build/
-$ cmake -DCMAKE_INSTALL_PREFIX:PATH=/opt ..
+$ curl -s -O -L https://github.com/nanomsg/nng/archive/refs/tags/v2.0.0-alpha.7.tar.gz
+$ tar xvfz nng-2.0.0-alpha.7.tar.gz
+$ cd nng-2.0.0-alpha.7/
+$ mkdir -p build && cd build/
+$ cmake -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCMAKE_INSTALL_PREFIX:PATH=/opt ..
 $ make
 $ make install
 ```
@@ -137,6 +127,8 @@ The _fortran-nng_ bindings differ slightly from the C API:
   `NNG_LOG_LEVEL_` due to conflicts with procedures of the same name.
 * The prefix of `nng_log_facility` enumerators has been changed from `NNG_LOG_` to
   `NNG_LOG_FACILITY_` due to conflicts with procedures of the same name.
+* The prefix of `nng_stat_type_enum` enumerators has been changed from `NNG_STAT_` to
+  `NNG_STAT_TYPE_` due to conflicts with procedures of the same name.
 * The interfaces to the NNG log functions expect a single (non-variadic) string
   argument only.
 
@@ -165,6 +157,7 @@ browser.
 * [NNG Repository](https://github.com/nanomsg/nng)
 * [NNG Reference Manual](https://nng.nanomsg.org/ref/preface.html)
 * [NNG API Documentation](https://nng.nanomsg.org/man/v1.10.0/index.html) (v1.10.0)
+* [NNG API Documentation](https://nng.nanomsg.org/man/tip/index.html) (v2.0.0)
 * [Getting Started with NNG](https://nanomsg.org/gettingstarted/nng/index.html)
 
 ## Licence

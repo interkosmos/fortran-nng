@@ -5,7 +5,7 @@
 program main
     !! This is just a simple REQ/REP demonstration application. It is derived
     !! from the legacy nanomsg demonstration program of the same name, written
-    !! by Tim Dysinger, but updated for nng. It has also been updated it to pass
+    !! by Tim Dysinger, but updated for NNG. It has also been updated it to pass
     !! simpler binary data rather than strings over the network.
     !!
     !! The program implements a simple RPC style service, which just returns the
@@ -13,7 +13,6 @@ program main
     !!
     !! Based on the NNG demo program `reqrep.c`.
     use :: nng
-    use :: nng_reqrep0
     use :: nng_util, only: f_c_str
     implicit none (type, external)
 
@@ -29,8 +28,6 @@ program main
         case ('server'); call server(DEFAULT_URL)
         case default;    print '("Usage: reqrep client|server")'
     end select
-
-    call nng_fini()
 contains
     subroutine fatal(name, rc)
         character(*), intent(in) :: name
@@ -49,6 +46,9 @@ contains
         type(nng_socket)  :: socket
         type(nng_dialer)  :: dialer
         type(c_ptr)       :: msg
+
+        rc = nng_init()
+        if (rc /= 0) call fatal('nng_init', rc)
 
         rc = nng_req0_open(socket)
         if (rc /= 0) call fatal('nng_req0_open', rc)
@@ -85,6 +85,8 @@ contains
 
         rc = nng_socket_close(socket)
         if (rc /= 0) call fatal('nng_socket_close', rc)
+
+        call nng_fini()
     end subroutine client
 
     subroutine server(url)
@@ -95,6 +97,9 @@ contains
         type(nng_socket)    :: socket
         type(nng_listener)  :: listener
         type(c_ptr)         :: msg
+
+        rc = nng_init()
+        if (rc /= 0) call fatal('nng_init', rc)
 
         rc = nng_rep0_open(socket)
         if (rc /= 0) call fatal('nng_rep0_open', rc)
@@ -132,5 +137,7 @@ contains
 
         rc = nng_socket_close(socket)
         if (rc /= 0) call fatal('nng_socket_close', rc)
+
+        call nng_fini()
     end subroutine server
 end program main

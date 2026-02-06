@@ -21,7 +21,6 @@ program main
     !! kill $node0 $node1 $node2 $node3
     !! ```
     use :: nng
-    use :: nng_bus0
     use :: nng_util
     implicit none (type, external)
 
@@ -64,7 +63,8 @@ contains
         type(nng_listener)     :: listener
         type(nng_socket)       :: socket
 
-        n = size(urls)
+        rc = nng_init()
+        if (rc /= 0) call fatal(rc, 'nng_init')
 
         rc = nng_bus0_open(socket)
         if (rc /= 0) call fatal(rc, 'nng_bus0_open')
@@ -74,6 +74,7 @@ contains
 
         ! Wait for peers to bind.
         call nng_msleep(1000)
+        n = size(urls)
 
         do i = 2, n
             rc = nng_dial(socket, f_c_str(urls(2)), dialer, 0)
@@ -100,5 +101,7 @@ contains
 
         rc = nng_socket_close(socket)
         if (rc /= 0) call fatal(rc, 'nng_socket_close')
+
+        call nng_fini()
     end subroutine node
 end program main

@@ -10,15 +10,15 @@ module nng_util
     public :: c_f_str_ptr
     public :: f_c_str
 contains
-    subroutine c_f_str_ptr(c_str, f_str)
+    subroutine c_f_str_ptr(c, f)
         !! Copies a C string, passed as a C pointer, to a Fortran string.
         use, intrinsic :: iso_c_binding, only: c_char, c_ptr, c_size_t, c_associated, c_f_pointer
 
-        type(c_ptr),               intent(in)  :: c_str
-        character(:), allocatable, intent(out) :: f_str
+        type(c_ptr),               intent(in)  :: c !! C string pointer.
+        character(:), allocatable, intent(out) :: f !! Fortran string.
 
-        character(c_char), pointer :: ptrs(:)
-        integer(c_size_t)          :: i, sz
+        integer           :: stat
+        integer(c_size_t) :: n
 
         interface
             function c_strlen(str) bind(c, name='strlen')
@@ -30,30 +30,32 @@ contains
         end interface
 
         copy_block: block
-            if (.not. c_associated(c_str)) exit copy_block
-            sz = c_strlen(c_str)
-            if (sz < 0) exit copy_block
-            call c_f_pointer(c_str, ptrs, [ sz ])
-            allocate (character(sz) :: f_str)
+            if (.not. c_associated(c)) exit copy_block
+            n = int(c_strlen(c), c_size_t)
+            if (n < 0) exit copy_block
 
-            do i = 1, sz
-                f_str(i:i) = ptrs(i)
-            end do
+            block
+                character(n), pointer :: ptr
+                call c_f_pointer(c, ptr)
+                allocate (character(n) :: f, stat=stat)
+                if (stat /= 0) exit copy_block
+                f = ptr
+            end block
 
             return
         end block copy_block
 
-        if (.not. allocated(f_str)) f_str = ''
+        if (.not. allocated(f)) f = ''
     end subroutine c_f_str_ptr
 
-    pure function f_c_str(f_str) result(c_str)
+    pure function f_c_str(f) result(c)
         !! Converts Fortran string to C string. In Fortran 2023, use
         !! `f_c_string()` instead.
         use, intrinsic :: iso_c_binding, only: c_null_char
 
-        character(*), intent(in)  :: f_str
-        character(:), allocatable :: c_str
+        character(*), intent(in)   :: f !! Fortran string.
+        character(len_trim(f) + 1) :: c !! Null-terminated C string.
 
-        c_str = trim(f_str) // c_null_char
+        c = trim(f) // c_null_char
     end function f_c_str
 end module nng_util

@@ -21,7 +21,6 @@ program main
     !! kill $server $client0 $client1 $client2
     !! ```
     use :: nng
-    use :: nng_survey0
     use :: nng_util, only: f_c_str
     implicit none (type, external)
 
@@ -67,6 +66,9 @@ contains
         type(nng_dialer)      :: dialer
         type(nng_socket)      :: socket
 
+        rc = nng_init()
+        if (rc /= 0) call fatal(rc, 'nng_init')
+
         rc = nng_respondent0_open(socket)
         if (rc /= 0) call fatal(rc, 'nng_respondent0_open')
 
@@ -89,6 +91,8 @@ contains
 
         rc = nng_socket_close(socket)
         if (rc /= 0) call fatal(rc, 'nng_socket_close')
+
+        call nng_fini()
     end subroutine client
 
     subroutine server(url)
@@ -99,6 +103,9 @@ contains
         integer(c_size_t)     :: sz
         type(nng_listener)    :: listener
         type(nng_socket)      :: socket
+
+        rc = nng_init()
+        if (rc /= 0) call fatal(rc, 'nng_init')
 
         rc = nng_surveyor0_open(socket)
         if (rc /= 0) call fatal(rc, 'nng_surveyor0_open')
@@ -130,5 +137,7 @@ contains
 
         rc = nng_socket_close(socket)
         if (rc /= 0) call fatal(rc, 'nng_socket_close')
+
+        call nng_fini()
     end subroutine server
 end program main

@@ -1,10 +1,10 @@
 name = "fortran-nng"
-version = "0.2.0"
+version = "2.0.0"
 license = "ISC"
 author = "Philipp Engel"
 maintainer = "@interkosmos"
 copyright = "Copyright (c) 2026, Philipp Engel"
-description = "Fortran 2018 ISO C binding interfaces to NNG"
+description = "Collection of Fortran 2018 ISO C binding interfaces to the lightweight messaging library NNG."
 keywords = [ "nng", "net" ]
 
 [build]
@@ -60,3 +60,9 @@ main = "reqrep.f90"
 name = "survey"
 source-dir = "examples"
 main = "survey.f90"
+
+[extra.ford]
+project = "fortran-nng"
+summary = "Collection of Fortran 2018 ISO C binding interfaces to the lightweight messaging library NNG."
+project_github = "https://github.com/interkosmos/fortran-nng"
+graph = false
