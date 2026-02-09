@@ -18,7 +18,7 @@ program main
     !! Example usage:
     !!
     !! ```
-    !! ./http_client https://www.netlib.org/slatec/readme
+    !! ./http_client http://httpbin.org/ip
     !! ```
     use :: nng
     use :: nng_http

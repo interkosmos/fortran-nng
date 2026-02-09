@@ -156,7 +156,6 @@ browser.
 * [NNG Web Site](https://nng.nanomsg.org/)
 * [NNG Repository](https://github.com/nanomsg/nng)
 * [NNG Reference Manual](https://nng.nanomsg.org/ref/preface.html)
-* [NNG API Documentation](https://nng.nanomsg.org/man/v1.10.0/index.html) (v1.10.0)
 * [NNG API Documentation](https://nng.nanomsg.org/man/tip/index.html) (v2.0.0)
 * [Getting Started with NNG](https://nanomsg.org/gettingstarted/nng/index.html)
 
